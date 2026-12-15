@@ -253,7 +253,7 @@ function submitForm(){
   }
 
   if(name.value=="" || phone.value=="" || cls.value=="" || cls.value=="Select Class *"){
-    alert("Please Name, Class aur Phone bharo!");
+    alert("please enter name,class and phone number!");
     return;
   }
 
@@ -262,7 +262,7 @@ function submitForm(){
   
   var msgBox = document.getElementById('msg');
   if(msgBox){
-    msgBox.innerText = "Thank You " + name.value + "! your request has been recieved!";
+    msgBox.innerText = "Thank You " + name.value + "! your request has been submitted!";
   }
 }
 
