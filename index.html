@@ -240,7 +240,7 @@ function previewAdmissionPic(e){
 var f=e.target.files[0]; if(f){ var url=URL.createObjectURL(f); var img=document.getElementById('admissionPicPreview'); img.src=url; img.style.display="block"; }
 }
 function submitForm(){
-  alert("");
+  alert("thank you! your form has been submitted successfully.");
 
   var name = document.getElementById('stdName');
   var phone = document.getElementById('phone');
@@ -258,7 +258,7 @@ function submitForm(){
   }
 
   // Sab theek hai to ye dikhao
-  alert("Thank You " + name.value + "! Admission Request mil gayi. Hum " + phone.value + " pe contact karenge.");
+  alert("Thank You " + name.value + "! your admission request has been recieved. we " + phone.value + " we will contact you soon.");
   
   var msgBox = document.getElementById('msg');
   if(msgBox){
