@@ -240,10 +240,32 @@ function previewAdmissionPic(e){
 var f=e.target.files[0]; if(f){ var url=URL.createObjectURL(f); var img=document.getElementById('admissionPicPreview'); img.src=url; img.style.display="block"; }
 }
 function submitForm(){
-var name=document.getElementById('stdName').value; var surname=document.getElementById('surname').value; var lastname=document.getElementById('lastname').value; var father=document.getElementById('fatherName').value; var cnic=document.getElementById('cnic').value; var dob=document.getElementById('dob').value; var city=document.getElementById('city').value; var phone=document.getElementById('phone').value; var email=document.getElementById('email').value; var cls=document.getElementById('stdClass').value; var address=document.getElementById('address').value; var gender=document.getElementById('gender').value; var msgBox=document.getElementById('msg');
-if(name==""||surname==""||lastname==""||father==""||cnic==""||dob==""||city==""||phone==""||address==""||cls=="Select Class *"){ alert("Please fill all required fields *"); }
-else{ msgBox.style.color="#ffd700"; msgBox.style.fontWeight="bold"; msgBox.style.marginTop="12px"; msgBox.innerText="Thank You "+name+" "+surname+" "+lastname+"! Your admission request for "+cls+" has been received. Father: "+father+", CNIC: "+cnic+", DOB: "+dob+", Gender: "+gender+", City: "+city+", Address: "+address+", Email: "+email+". We will contact you on "+phone+" soon. Welcome to READ School!"; }
+  alert("Button click ho gaya - Function chal raha hai!");
+
+  var name = document.getElementById('stdName');
+  var phone = document.getElementById('phone');
+  var cls = document.getElementById('stdClass');
+
+  // Agar ID galat hui to yahan pata chal jayega
+  if(!name || !phone || !cls){
+    alert("ID ka masla hai! stdName / phone / stdClass me se koi ID HTML me nahi mili.");
+    return;
+  }
+
+  if(name.value=="" || phone.value=="" || cls.value=="" || cls.value=="Select Class *"){
+    alert("Please Name, Class aur Phone bharo!");
+    return;
+  }
+
+  // Sab theek hai to ye dikhao
+  alert("Thank You " + name.value + "! Admission Request mil gayi. Hum " + phone.value + " pe contact karenge.");
+  
+  var msgBox = document.getElementById('msg');
+  if(msgBox){
+    msgBox.innerText = "Thank You " + name.value + "! Admission Request mil gayi!";
+  }
 }
+
 function sendMsg(){
 var n=document.getElementById('cName').value; var r=document.getElementById('cMsgResult');
 if(n==""){ alert("Please write your name"); } else { r.innerText="Thank You "+n+"! Your message has been sent. We will reply soon."; }
